@@ -6,6 +6,9 @@ import urlDoWorker from './sim.worker.js?worker&url';
 export { urlDoWorker };
 
 const N_SIMS = 10000, SEMENTE_PADRAO = 2027;
+// O Paulistão passou a ser simulado no app do Brasileirão 2027, que tem a tabela oficial das
+// duas divisões; os dados daqui pararam em 14/11/2026, antes de a tabela sair.
+const SUCESSOR = 'https://agamemnon140.github.io/brasileirao-2027/';
 const chave = (sigla, seed) => `${sigla}|${seed}`;
 
 export default function App({ inicial = {} }) {
@@ -71,6 +74,11 @@ export default function App({ inicial = {} }) {
           <button type="button" className="tema" onClick={trocarTema}>{tema === 'escuro' ? 'Tema claro' : 'Tema escuro'}</button>
         </div>
       </header>
+
+      <p className="aviso">
+        <span className="selo" aria-hidden="true">!</span>
+        <span><strong>Esta página não é mais atualizada.</strong> Os dados são de 14/11/2026, anteriores à tabela oficial. O Paulistão 2027 continua no <a href={SUCESSOR}>simulador do Brasileirão 2027</a>, que já tem a tabela das Séries A1 e A2.</span>
+      </p>
 
       {s.provisoria && (
         <p className="aviso">

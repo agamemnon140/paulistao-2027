@@ -50,6 +50,11 @@ test('sem resultado, a projeção avisa que está simulando; as outras seções 
 test('aviso de provisório, evolução com o arquivo e premissas na tela', () => {
   const sobre = texto(app.renderizar({ sigla: 'A2', aba: 'sobre' }));
   assert.ok(sobre.includes('Projeção provisória') && sobre.includes('14/11/2026'));
+  // a página parou: em toda seção o aviso leva ao app que assumiu o Paulistão
+  for (const aba of app.ABAS.filter(a => !a.so || a.so === 'A1')) {
+    const html = app.renderizar({ sigla: 'A1', aba: aba.id });
+    assert.ok(texto(html).includes('Esta página não é mais atualizada') && html.includes('href="https://agamemnon140.github.io/brasileirao-2027/"'), `aviso de página parada em ${aba.id}`);
+  }
   assert.ok(sobre.includes('Sobem os dois finalistas') && sobre.includes('55% do mandante'));
   const evo = texto(app.renderizar({ sigla: 'A1', aba: 'evolucao' }));
   assert.ok(app.PREVISOES.length >= 2 && evo.includes('antes da tabela') && evo.includes('14/11/2026'), 'o primeiro registro aparece com a data de São Paulo');
