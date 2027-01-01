@@ -1,5 +1,11 @@
 # paulistao-2027
 
+> **Parado desde 14/11/2026.** O Paulistão 2027 passou a ser simulado no
+> [`brasileirao-2027`](https://github.com/agamemnon140/brasileirao-2027)
+> ([app](https://agamemnon140.github.io/brasileirao-2027/)), que tem a tabela oficial das
+> Séries A1 e A2. Aqui ficam o motor portado, o histórico da FPF e o backtest das sementes;
+> a página publicada mostra a projeção pré-tabela, com sementes provisórias, e avisa isso.
+
 Simulador Monte Carlo do Campeonato Paulista 2027, Séries A1 e A2. O modelo é o do
 [`brasileiro-2026`](https://github.com/agamemnon140/brasileiro-2026), portado para módulos.
 
